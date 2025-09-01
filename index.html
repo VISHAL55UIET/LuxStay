@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxStay - Premium Hotel Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            light: '#4f46e5',
+                            dark: '#6366f1'
+                        },
+                        secondary: {
+                            light: '#f59e0b',
+                            dark: '#fbbf24'
+                        },
+                        dark: {
+                            800: '#1e293b',
+                            900: '#0f172a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hotel-card:hover .hotel-image {
+            transform: scale(1.05);
+        }
+        .search-box {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+        .dark .search-box {
+            box-shadow: 0 10px 25px -5px rgba(255, 255, 255, 0.1);
+        }
+        .amenity-icon {
+            transition: all 0.3s ease;
+        }
+        .amenity-icon:hover {
+            transform: translateY(-5px);
+        }
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        @media (max-width: 768px) {
+            .parallax {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-dark-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+    <!-- Header/Navigation -->
+    <header class="sticky top-0 z-50 bg-white/80 dark:bg-dark-800/80 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center">
+                        <i class="fas fa-hotel text-3xl text-primary-light dark:text-primary-dark mr-2"></i>
+                        <span class="text-2xl font-bold bg-gradient-to-r from-primary-light to-secondary-light dark:from-primary-dark dark:to-secondary-dark bg-clip-text text-transparent">LuxStay</span>
+                    </a>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="font-medium hover:text-primary-light dark:hover:text-primary-dark transition">Home</a>
+                    <a href="#" class="font-medium hover:text-primary-light dark:hover:text-primary-dark transition">Hotels</a>
+                    <a href="#" class="font-medium hover:text-primary-light dark:hover:text-primary-dark transition">Destinations</a>
+                    <a href="#" class="font-medium hover:text-primary-light dark:hover:text-primary-dark transition">Deals</a>
+                    <a href="#" class="font-medium hover:text-primary-light dark:hover:text-primary-dark transition">About</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-dark-700 transition">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                    <a href="#" class="hidden md:block px-4 py-2 rounded-lg bg-primary-light dark:bg-primary-dark text-white hover:bg-opacity-90 transition">Sign In</a>
+                    <button class="md:hidden p-2" id="mobile-menu-button">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+                <div class="flex flex-col space-y-3">
+                    <a href="#" class="block py-2 px-4 rounded hover:bg-gray-100 dark:hover:bg-dark-700">Home</a>
+                    <a href="#" class="block py-2 px-4 rounded hover:bg-gray-100 dark:hover:bg-dark-700">Hotels</a>
+                    <a href="#" class="block py-2 px-4 rounded hover:bg-gray-100 dark:hover:bg-dark-700">Destinations</a>
+                    <a href="#" class="block py-2 px-4 rounded hover:bg-gray-100 dark:hover:bg-dark-700">Deals</a>
+                    <a href="#" class="block py-2 px-4 rounded hover:bg-gray-100 dark:hover:bg-dark-700">About</a>
+                    <a href="#" class="block py-2 px-4 rounded bg-primary-light dark:bg-primary-dark text-white text-center">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-black/40 z-10"></div>
+        <div class="parallax bg-[url('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')] absolute inset-0"></div>
+        
+        <div class="container mx-auto px-4 z-20 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">Find Your Perfect Stay</h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-8 max-w-3xl mx-auto">Discover luxury hotels, resorts, and unique stays at the best prices worldwide.</p>
+            
+            <!-- Search Box -->
+            <div class="search-box bg-white dark:bg-dark-800 rounded-2xl p-6 max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Destination</label>
+                        <div class="relative">
+                            <input type="text" placeholder="Where are you going?" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-dark-700 focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark focus:border-transparent dark:bg-dark-900">
+                            <i class="fas fa-map-marker-alt absolute right-3 top-3.5 text-gray-400"></i>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Check-in</label>
+                        <div class="relative">
+                            <input type="date" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-dark-700 focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark focus:border-transparent dark:bg-dark-900">
+                            <i class="fas fa-calendar-alt absolute right-3 top-3.5 text-gray-400"></i>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Check-out</label>
+                        <div class="relative">
+                            <input type="date" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-dark-700 focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark focus:border-transparent dark:bg-dark-900">
+                            <i class="fas fa-calendar-alt absolute right-3 top-3.5 text-gray-400"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mt-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Guests</label>
+                        <select class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-dark-700 focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark focus:border-transparent dark:bg-dark-900">
+                            <option>1 Guest</option>
+                            <option>2 Guests</option>
+                            <option>3 Guests</option>
+                            <option>4 Guests</option>
+                            <option>5+ Guests</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Rooms</label>
+                        <select class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-dark-700 focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark focus:border-transparent dark:bg-dark-900">
+                            <option>1 Room</option>
+                            <option>2 Rooms</option>
+                            <option>3 Rooms</option>
+                            <option>4 Rooms</option>
+                        </select>
+                    </div>
+                    
+                    <div class="md:col-span-3 flex items-end">
+                        <button class="w-full bg-primary-light dark:bg-primary-dark hover:bg-opacity-90 text-white font-bold py-3 px-6 rounded-lg transition flex items-center justify-center">
+                            <i class="fas fa-search mr-2"></i> Search Hotels
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-0 right-0 z-20 flex justify-center">
+            <a href="#featured" class="animate-bounce bg-white dark:bg-dark-800 w-10 h-10 rounded-full flex items-center justify-center shadow-lg">
+                <i class="fas fa-chevron-down text-gray-800 dark:text-gray-200"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Featured Hotels -->
+    <section id="featured" class="py-16 bg-gray-50 dark:bg-dark-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Featured Hotels</h2>
+                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Handpicked selection of premium hotels and resorts for your next vacation</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Hotel Card 1 -->
+                <div class="hotel-card bg-white dark:bg-dark-800 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Grand Hotel" class="hotel-image w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-primary-light dark:bg-primary-dark text-white px-3 py-1 rounded-full text-sm font-semibold">Luxury</div>
+                        <div class="absolute bottom-4 left-4 bg-white dark:bg-dark-900 text-gray-800 dark:text-white px-3 py-1 rounded-full text-sm font-semibold flex items-center">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i> 4.8
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Grand Hotel Paris</h3>
+                            <div class="text-primary-light dark:text-primary-dark font-bold">$320<small class="text-gray-500 dark:text-gray-400 font-normal">/night</small></div>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4"><i class="fas fa-map-marker-alt text-gray-400 mr-2"></i> Paris, France</p>
+                        <p class="text-gray-700 dark:text-gray-300 mb-6">Experience luxury in the heart of Paris with breathtaking views of the Eiffel Tower.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs bg-gray-100 dark:bg-dark-700 text-gray-800 dark:text-gray-300 px-3 py-1 rounded-full">Free WiFi</span>
+                            <span class="text-xs bg-gray-100 dark:bg-dark-700 text-gray-800 dark:text-gray-300 px-3 py-1 rounded-full">Spa</span>
+                            <span class="text-xs bg-gray-100 dark:bg-dark-700 text-gray-800 dark:text-gray-300 px-3 py-1 rounded-full">Pool</span>
+                        </div>
+                        <button class="w-full bg-primary-light dark:bg-primary-dark hover:bg-opacity-90 text-white font-medium py-2 px-4 rounded-lg transition">Book Now</button>
+                    </div>
+                </div>
+                
+                <!-- Hotel Card 2 -->
+                <div class="hotel-card bg-white dark:bg-dark-800 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Beach Resort" class="hotel-image w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-secondary-light dark:bg-secondary-dark text-white px-3 py-1 rounded-full text-sm font-semibold">Beachfront</div>
+                        <div class="absolute bottom-4 left-4 bg-white dark:bg-dark-900 text-gray-800 dark:text-white px-3 py-1 rounded-full text-sm font-semibold flex items-center">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i> 4.9
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Tropical Paradise Resort</h3>
+                            <div class="text-primary-light dark:text-primary-dark font-bold">$280<small class="text-gray-500 dark:text-gray-400 font-normal">/night</small></div>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4"><i class="fas fa-map-marker-alt text-gray-400 mr-2"></i> Bali, Indonesia</p>
+                        <p class="text-gray-700 dark:text-gray-300 mb-6">Private beach resort with luxury villas and world-class spa services.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs bg-gray-100 dark:bg-dark-700 text-gray-800 dark:text-gray-300 px-3 py-1 rounded-full">Private Beach</span>
+                            <span class="text-xs bg-gray-100 dark:bg-dark-700 text-gray-800 dark:text-gray-300 px-3 py-1 rounded-full">Spa</span>
+                            <span class="text-xs bg-gray-100 dark:bg-dark-700 text-gray-800 dark:text-gray-300 px-3 py-1 rounded-full">All Inclusive</span>
+                        </div>
+                        <button class="w-full bg-primary-light dark:bg-primary-dark hover:bg-opacity-90 text-white font-medium py-2 px-4 rounded-lg transition">Book Now</button>
+                    </div>
+                </div>
+                
+                <!-- Hotel Card 3 -->
+                <div class="hotel-card bg-white dark:bg-dark-800 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80" alt="Mountain Lodge" class="hotel-image w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">Eco-Friendly</div>
+                        <div class="absolute bottom-4 left-4 bg-white dark:bg-dark-900 text-gray-800 dark:text-white px-3 py-1 rounded-full text-sm font-semibold flex items-center">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i> 4.7
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Alpine Mountain Lodge</h3>
+                            <div class="text-primary-light dark:text-primary-dark font-bold">$210<small class="text-gray-500 dark:text-gray-400 font-normal">/night</small></div>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4"><i class="fas fa-map-marker-alt text-gray-400 mr-2"></i> Swiss Alps, Switzerland</p>
+                        <p class="text-gray-700 dark:text-gray-300 mb-6">Cozy lodge with panoramic mountain views and direct ski access.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs bg-gray-100 dark:bg-dark-700 text-gray-800 dark:text-gray-300 px-3 py-1 rounded-full">Ski-in/Ski-out</span>
+                            <span class="text-xs bg-gray-100 dark:bg-dark-700 text-gray-800 dark:text-gray-300 px-3 py-1 rounded-full">Fireplace</span>
+                            <span class="text-xs bg-gray-100 dark:bg-dark-700 text-gray-800 dark:text-gray-300 px-3 py-1 rounded-full">Hot Tub</span>
+                        </div>
+                        <button class="w-full bg-primary-light dark:bg-primary-dark hover:bg-opacity-90 text-white font-medium py-2 px-4 rounded-lg transition">Book Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="px-6 py-3 border-2 border-primary-light dark:border-primary-dark text-primary-light dark:text-primary-dark font-medium rounded-lg hover:bg-primary-light dark:hover:bg-primary-dark hover:text-white transition">
+                    View All Hotels
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-16 bg-white dark:bg-dark-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Why Choose LuxStay</h2>
+                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">We provide the best experience for your hotel booking needs</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-6 rounded-xl bg-gray-50 dark:bg-dark-700 hover:shadow-lg transition">
+                    <div class="amenity-icon inline-flex items-center justify-center w-16 h-16 bg-primary-light dark:bg-primary-dark text-white rounded-full mb-4">
+                        <i class="fas fa-medal text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Best Price Guarantee</h3>
+                    <p class="text-gray-600 dark:text-gray-400">We guarantee the best prices for your hotel bookings. Found a better deal? We'll match it!</p>
+                </div>
+                
+                <div class="text-center p-6 rounded-xl bg-gray-50 dark:bg-dark-700 hover:shadow-lg transition">
+                    <div class="amenity-icon inline-flex items-center justify-center w-16 h-16 bg-primary-light dark:bg-primary-dark text-white rounded-full mb-4">
+                        <i class="fas fa-headset text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">24/7 Customer Support</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Our dedicated support team is available round the clock to assist you with any queries.</p>
+                </div>
+                
+                <div class="text-center p-6 rounded-xl bg-gray-50 dark:bg-dark-700 hover:shadow-lg transition">
+                    <div class="amenity-icon inline-flex items-center justify-center w-16 h-16 bg-primary-light dark:bg-primary-dark text-white rounded-full mb-4">
+                        <i class="fas fa-shield-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Secure Booking</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Your personal and payment information is protected with our secure booking system.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-gray-50 dark:bg-dark-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">What Our Guests Say</h2>
+                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Hear from travelers who have experienced our services</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white dark:bg-dark-800 p-6 rounded-xl shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Sarah J." class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Sarah J.</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300">"Booking through LuxStay was seamless. The hotel was exactly as described and the price was unbeatable. Will definitely use again!"</p>
+                </div>
+                
+                <div class="bg-white dark:bg-dark-800 p-6 rounded-xl shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael T." class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Michael T.</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300">"The customer service team helped me change my booking last minute when my plans changed. Excellent service!"</p>
+                </div>
+                
+                <div class="bg-white dark:bg-dark-800 p-6 rounded-xl shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Emma L." class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Emma L.</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300">"Found an amazing deal on a luxury resort through LuxStay that I couldn't find anywhere else. Highly recommend!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-primary-light dark:bg-primary-dark text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Get Exclusive Deals</h2>
+                <p class="text-lg mb-8">Subscribe to our newsletter and receive special offers and discounts straight to your inbox.</p>
+                
+                <form class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
+                    <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-white text-gray-900">
+                    <button type="submit" class="bg-white text-primary-light dark:text-primary-dark font-bold py-3 px-6 rounded-lg hover:bg-opacity-90 transition">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-800 text-gray-300 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                        <i class="fas fa-hotel text-2xl text-primary-light dark:text-primary-dark mr-2"></i>
+                        <span>LuxStay</span>
+                    </h3>
+                    <p class="mb-4">Your trusted partner for luxury hotel bookings worldwide.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition">Press</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Contact</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary-light dark:text-primary-dark"></i>
+                            <span>123 Hotel Street, Suite 100, New York, NY 10001</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-primary-light dark:text-primary-dark"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-primary-light dark:text-primary-dark"></i>
+                            <span>info@luxstay.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-dark-700 mt-12 pt-8 text-center">
+                <p>&copy; 2023 LuxStay. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+        });
+        
+        // Check for saved theme preference
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        } else {
+            html.classList.remove('dark');
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Date picker initialization (would be replaced with actual date picker library in production)
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        
+        document.querySelectorAll('input[type="date"]').forEach((input, index) => {
+            if (index === 0) {
+                input.valueAsDate = today;
+            } else {
+                input.valueAsDate = tomorrow;
+            }
+            
+            input.min = today.toISOString().split('T')[0];
+        });
+    </script>
+</body>
+</html>
